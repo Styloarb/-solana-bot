@@ -7,11 +7,21 @@ SYMBOL = "SOLUSDT"
 MIN_RR = 3.0
 
 def get_candles(interval, limit=100):
-    url = "https://api.binance.com/api/v3/klines"
-    r = requests.get(url, params={"symbol": SYMBOL, "interval": interval, "limit": limit}, timeout=20)
+    granularity = 14400 if interval == "4h" else 900
+    url = "https://api.exchange.coinbase.com/products/SOL-USD/candles"
+    r = requests.get(url, params={"granularity": granularity}, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
     r.raise_for_status()
-    return [{"time": c[0], "open": float(c[1]), "high": float(c[2]),
-             "low": float(c[3]), "close": float(c[4])} for c in r.json()]
+    data = r.json()
+    candles = []
+    for c in reversed(data):
+        candles.append({
+            "time": c[0],
+            "low": float(c[1]),
+            "high": float(c[2]),
+            "open": float(c[3]),
+            "close": float(c[4]),
+        })
+    return candles[-limit:]
 
 def find_swings(candles, left=2, right=2):
     swings = []
