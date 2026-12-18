@@ -7,18 +7,20 @@ SYMBOL = "SOLUSDT"
 MIN_RR = 3.0
 
 def get_candles(interval, limit=100):
-    granularity = 14400 if interval == "4h" else 900
-    url = "https://api.exchange.coinbase.com/products/SOL-USD/candles"
-    r = requests.get(url, params={"granularity": granularity}, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
+    kraken_interval = 240 if interval == "4h" else 15
+    url = "https://api.kraken.com/0/public/OHLC"
+    r = requests.get(url, params={"pair": "SOLUSD", "interval": kraken_interval}, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
     r.raise_for_status()
     data = r.json()
+    result = data["result"]
+    key = [k for k in result.keys() if k != "last"][0]
     candles = []
-    for c in reversed(data):
+    for c in result[key]:
         candles.append({
             "time": c[0],
-            "low": float(c[1]),
+            "open": float(c[1]),
             "high": float(c[2]),
-            "open": float(c[3]),
+            "low": float(c[3]),
             "close": float(c[4]),
         })
     return candles[-limit:]
