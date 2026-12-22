@@ -1,8 +1,9 @@
+import os
 import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
-TOPIC = "Sol_Senzele_Trades_alerts"
+TOPIC = os.getenv("NTFY_TOPIC")
 SYMBOL = "SOLUSDT"
 MIN_RR = 3.0
 
