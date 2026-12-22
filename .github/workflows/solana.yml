@@ -14,4 +14,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: pip install requests
-      - run: python Solana_bot.py
+      - run: python Solana_bot.py        
+      env: {NTFY_TOPIC: "${{ secrets.NTFY_TOPIC }}"}
