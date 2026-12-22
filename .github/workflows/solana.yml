@@ -2,7 +2,7 @@ name: Solana Bot
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+        - cron: '7,22,37,52 7-16 * * 1-5'
   workflow_dispatch:
 
 jobs:
